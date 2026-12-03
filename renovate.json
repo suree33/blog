@@ -6,5 +6,7 @@
     ":automergeMinor",
     ":automergeDigest",
     ":disableRateLimiting"
-  ]
+  ],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict"
 }
