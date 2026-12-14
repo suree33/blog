@@ -59,6 +59,13 @@ jobs:
           git --version
           pnpm run test:git-hooks
 
+      - name: Project structure
+        if: ${{ !cancelled() }}
+        uses: githubnext/projections@c0d19fff983fc14f23d59643c0fb99c5ca608dd9 # v0.6.0
+        with:
+          # renovate: datasource=github-releases depName=githubnext/projections
+          version: v0.6.0
+
   build:
     name: Build
     runs-on: ubuntu-latest
