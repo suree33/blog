@@ -4,42 +4,42 @@
   "bookmarks": [
     {
       "id": "workspace-dependencies-pr-937",
-      "title": "#937 chore(deps): lock file maintenance (#937)",
+      "title": "#937 chore(deps): lock file maintenance",
       "projectionId": "workspace-dependencies",
       "before": "81ee02f007db5c6bc6a3695149a762ee95026cf9",
       "after": "d6e3502d599e9c1b3009fbf29f3b25a7c7198ddc"
     },
     {
       "id": "workspace-dependencies-pr-861",
-      "title": "#861 chore: Prettier を oxfmt に置き換える (#861)",
+      "title": "#861 chore: Prettier を oxfmt に置き換える",
       "projectionId": "workspace-dependencies",
       "before": "02b8b2b1e17afe71da7d84f501dd7089a09e90e3",
       "after": "d3134ec6a7a5f41896db2f2163f781b757b9468c"
     },
     {
       "id": "workspace-dependencies-pr-885",
-      "title": "#885 chore(deps): update typescript-eslint monorepo to v8.74.0 (#885)",
+      "title": "#885 chore(deps): update typescript-eslint monorepo to v8.74.0",
       "projectionId": "workspace-dependencies",
       "before": "8d9146fd4838d9b4725c2bc99dca7bc2ba387d9b",
       "after": "45c8531ad76f3469d5b1f9b3fbacfbee6a2b1ae7"
     },
     {
       "id": "github-actions-jobs-ci-pr-834",
-      "title": "#834 ci: E2E を Playwright のプロジェクトごとのジョブに分ける (#834)",
+      "title": "#834 ci: E2E を Playwright のプロジェクトごとのジョブに分ける",
       "projectionId": "github-actions-jobs-ci",
       "before": "a0636804f15d1dd0bc3500f69825b44a070cb1cf",
       "after": "7dcd7bb28835a9ab984454bcea917b1d4902ff92"
     },
     {
       "id": "github-actions-jobs-ci-pr-827",
-      "title": "#827 fix(deps): pin dependencies (#827)",
+      "title": "#827 fix(deps): pin dependencies",
       "projectionId": "github-actions-jobs-ci",
       "before": "fc487fd5e7097a466698fdf32f4206ffc45dd78a",
       "after": "a0636804f15d1dd0bc3500f69825b44a070cb1cf"
     },
     {
       "id": "github-actions-jobs-ci-pr-839",
-      "title": "#839 ci: ビルドを使い回し、キャッシュ保存を main の1ジョブに絞る (#839)",
+      "title": "#839 ci: ビルドを使い回し、キャッシュ保存を main の1ジョブに絞る",
       "projectionId": "github-actions-jobs-ci",
       "before": "817b7407d52bf01958726e71844d2f0603584979",
       "after": "d58f24692bf7f499b91bf9591e30d941c12a2373"
