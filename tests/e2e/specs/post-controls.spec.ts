@@ -199,22 +199,22 @@ test('コピーボタンはコード領域の右上に浮かび、コードタ�
 }) => {
   await page.goto(article);
 
-  const container = page.locator('article .remark-code-container').filter({
-    has: page.locator('.remark-code-title', {
+  const container = page.locator('article .code-block').filter({
+    has: page.locator('.code-block-title', {
       hasText: 'lua/plugins/sidekick.lua',
     }),
   });
   const area = container.locator('> .post-code-area');
   const copy = area.getByRole('button', { name: /のコードをコピー$/ });
   const pre = area.locator('> pre');
-  const title = container.locator('> .remark-code-title');
+  const title = container.locator('> .code-block-title');
 
   await expect(
     title,
     'コードタイトルはコンテナ直下のまま（ツールバーへ移動しない）',
   ).toHaveText('lua/plugins/sidekick.lua');
   await expect(
-    container.locator('.post-code-area > .remark-code-title'),
+    container.locator('.post-code-area > .code-block-title'),
     'コードタイトルはコピーボタンの配置領域に入らない',
   ).toHaveCount(0);
 

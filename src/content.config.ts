@@ -25,7 +25,6 @@ const posts = defineCollection({
     }),
   ),
   schema: z.object({
-    layout: z.string().optional(),
     title: requiredText,
     pubDate: date.pipe(requiredText),
     updatedDate: date.optional(),

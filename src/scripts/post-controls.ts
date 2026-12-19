@@ -70,7 +70,7 @@ function addCopyButtons(content: HTMLElement, clipboard: Clipboard) {
     if (!button || !status) return;
 
     const title =
-      pre.parentElement?.querySelector(':scope > .remark-code-title') ?? null;
+      pre.parentElement?.querySelector(':scope > .code-block-title') ?? null;
     if (title) {
       button.setAttribute(
         'aria-label',

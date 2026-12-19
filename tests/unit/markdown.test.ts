@@ -93,7 +93,7 @@ describe('コードブロックのタイトル', () => {
     '%s のコードタイトルとシンタックスハイライトを保持する',
     async (slug, titles) => {
       const $ = await articleBody(slug);
-      const labels = $('.remark-code-container > .remark-code-title');
+      const labels = $('.code-block > .code-block-title');
 
       expect(labels.map((_, label) => $(label).text()).get()).toEqual(titles);
       for (const label of labels) {
@@ -106,7 +106,7 @@ describe('コードブロックのタイトル', () => {
 
   test('メタ文字列のタイトルを HTML ではなくテキストとして描画する', async () => {
     const $ = load(await codeTitlesFixture.compiledContent());
-    const title = $('.remark-code-title');
+    const title = $('.code-block-title');
     expect(title).toHaveLength(1);
     expect(title.text()).toBe('<file> & 名前.ts');
     expect(title.children()).toHaveLength(0);
@@ -117,7 +117,7 @@ describe('コードブロックのタイトル', () => {
 
   test('タイトルなしのコードブロックも背景色のためにコンテナで囲む', async () => {
     const $ = load(await codeTitlesFixture.compiledContent());
-    const untitled = $('.remark-code-container > pre.astro-code:only-child');
+    const untitled = $('.code-block > pre.astro-code:only-child');
     expect(untitled.map((_, pre) => $(pre).text()).get()).toEqual([
       'empty title',
       'different attribute',
