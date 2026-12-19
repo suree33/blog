@@ -175,10 +175,10 @@ interface Frontmatter {
     src: string;
     alt: string;
   };
-  description?: string;
+  description: string;
   ogimage?: string | {
     src: string;
-    alt?: string;
+    alt: string;
   };
 }
 ```

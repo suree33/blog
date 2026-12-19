@@ -99,10 +99,11 @@ tags: [Astro]
 ---
 ```
 
-- 必須: `pubDate`（公開日。例: `2026-10-01`）
-- 任意: `title`（タイトル）、`description`（概要）、`tags`（タグ名の配列）、`updatedDate`（更新日。書式は `pubDate` と同じ）
-- `image`（任意）: 記事に表示する画像を `{ src: /images/hello.png, alt: 記事の画像 }` のように指定します。`alt` は省略できます。
-- `ogimage`（任意）: OGP 画像のパスを文字列で指定するか、`image` と同じ形式で指定します。
+- 必須: `title`（タイトル）、`pubDate`（公開日。例: `2026-10-01`）、`description`（概要）、`tags`（タグ名の配列。1件以上）
+- 任意: `updatedDate`（更新日。書式は `pubDate` と同じ）、`draft`（下書き）
+- `title`、`description`、`tags` の各要素は、空白だけの値を指定できません。
+- `image`（任意）: 記事に表示する画像を `{ src: /images/hello.png, alt: 記事の画像 }` のように指定します。`alt` は必須で、空にはできません。
+- `ogimage`（任意）: OGP 画像のパスを文字列で指定するか、`image` と同じ形式で指定します。`image` と同じ形式で指定する場合は `alt` が必須で、空にはできません。
 - 下書き: frontmatter に `draft: true` を追加します。下書きは記事一覧や RSS に載らず、記事の URL も生成されません。公開するときは `draft` を削除するか、`draft: false` に変更します。
 
 Astro の `posts` コンテンツコレクションから記事を読み込み、`src/pages/posts/[slug].astro` で共通のレイアウトを適用するので、frontmatter に `layout` は不要です。
