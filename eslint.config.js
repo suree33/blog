@@ -14,6 +14,8 @@ export default defineConfig(
     ignores: [
       'src/content/posts/.obsidian/**',
       '.agents/worktrees/**',
+      '.worktrees/**',
+      '.wt/**',
       'worker-configuration.d.ts',
     ],
   },

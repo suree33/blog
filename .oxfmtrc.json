@@ -17,6 +17,8 @@
     ".mcp.json",
     ".cursor/",
     ".agents/worktrees/",
+    ".worktrees/",
+    ".wt/",
     "src/content/posts/.obsidian/",
     "*.md",
     "*.mdx"
