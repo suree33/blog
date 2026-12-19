@@ -1,3 +1,6 @@
+> [!NOTE]
+> このドキュメントは当時の実装計画の履歴資料です。ツール名やコマンド（Prettier など）は当時のものであり、現在の設定は `README.md` や `docs/`、設定ファイルを参照してください。
+
 # E2E Dedicated Port Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
