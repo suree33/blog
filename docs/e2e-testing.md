@@ -10,11 +10,13 @@ Astro のビルド結果を `astro preview` で起動し、スモークテスト
 
 ## コマンド
 
-`accessibility.spec.ts` scans home, About, a representative article, a tag page
-and 404 in both color schemes on Chromium and Mobile Chrome. Mobile scans cover
-both closed and open menus. `navigation.spec.ts` checks first-Tab skip-link focus
-and Enter activation; `metadata.spec.ts` checks one content heading on every
-route from `sitePages`, plus the PNG favicon type and viewport initial scale.
+`accessibility.spec.ts` scans home, About, a representative article, the tag
+index, a tag page and 404 in both color schemes on Chromium and Mobile Chrome.
+Mobile Chrome scans cover both the closed and open menu states in each theme;
+Chromium scans only the closed state. `navigation.spec.ts` checks first-Tab
+skip-link focus and Enter activation; `metadata.spec.ts` checks one content
+heading on every route from `sitePages`, plus the PNG favicon type and viewport
+initial scale.
 
 Markdown の全記事描画と生成 HTML の回帰検証は [Vitest ユニットテスト](./unit-testing.md) で実行します。
 
@@ -83,11 +85,13 @@ tests/e2e/
     ├── link-card-geometry.spec.ts # リンクカードの幅・内在サイズと余白の回帰検証
     ├── metadata.spec.ts      # OGP と説明文の確認
     ├── navigation.spec.ts    # ヘッダー/フッターの遷移確認
+    ├── post-controls.spec.ts  # 見出しパーマリンクとコードコピーボタンの操作・配置・通知
     ├── tag.spec.ts           # タグページ (/tags/[tag]) の確認
     ├── theme.spec.ts         # テーマ切り替えの確認
     ├── toc.spec.ts           # 目次 (TOC) の表示・追従
     ├── not-found.spec.ts     # 404 ページの確認
     ├── reduced-motion.spec.ts # モーション設定に応じたスクロールとモバイルメニュー
+    ├── responsive-images.spec.ts # 画像のレスポンシブ配信と読み込み方式
     ├── sitemap.spec.ts       # サイトマップの掲載 URL・HTTP 200 と robots.txt の案内
     ├── visual.spec.ts        # ビジュアルリグレッション（コンポーネント単位）
     ├── visual-pages.spec.ts  # ビジュアルリグレッション（全ページ・フルページ）
@@ -114,7 +118,7 @@ tests/e2e/
 
 `@playwright/test` の `base` を拡張し、spec から以下を利用できるようにしています。
 
-- `homePage` / `aboutPage` / `articlePage` / `tagPage` / `rssFeedPage` / `notFoundPage`: 対応するページオブジェクト
+- `homePage` / `aboutPage` / `articlePage` / `tagPage` / `tagIndexPage` / `rssFeedPage` / `notFoundPage`: 対応するページオブジェクト
 - `isDesktop`: viewport 幅（768px 以上）からデスクトッププロジェクトかどうかを判定する boolean。モバイルでヘッダーメニューを開くかどうかの分岐に使う
 
 `isDesktop` が false（モバイル）のときは、ヘッダーのナビ/テーマトグルがハンバーガーメニュー内に隠れるため、`header.openMobileMenu()` でメニューを開いてから操作します。
@@ -128,8 +132,11 @@ export const routes = {
   home: '/',
   about: '/about',
   sampleArticle: '/posts/audio-interface-under-the-desk',
+  articleWithoutCodeBlock: '/posts/nespresso-mold',
+  articleWithCodeBlock: '/posts/resolve-sidekick-nvim-codex-search-error',
   tagsBase: '/tags/',
   sampleArticleMarkdown: '/posts/audio-interface-under-the-desk.md',
+  notFoundArticleMarkdown: '/posts/this-route-does-not-exist.md',
   rss: '/rss.xml',
   notFound: '/this-route-does-not-exist',
 } as const;
@@ -184,21 +191,26 @@ export const sampleArticleDescription =
 
 ### axe-core アクセシビリティ検査 (`accessibility.spec.ts`)
 
-検査対象は以下の 3 ページです。
+検査対象は以下の 6 ページです。
 
-| 対象     | パス                                    |
-| -------- | --------------------------------------- |
-| ホーム   | `/`                                     |
-| About    | `/about`                                |
-| 代表記事 | `/posts/audio-interface-under-the-desk` |
+| 対象       | パス                                    |
+| ---------- | --------------------------------------- |
+| ホーム     | `/`                                     |
+| About      | `/about`                                |
+| 代表記事   | `/posts/audio-interface-under-the-desk` |
+| タグ一覧   | `/tags/`                                |
+| タグページ | `/tags/ガジェット/`                     |
+| 404        | `/this-route-does-not-exist`            |
 
-デスクトップは `chromium`、モバイルは `Mobile Chrome` を対象に、それぞれ light / dark テーマを検査します。3 ページ × 2 project × 2 テーマ = 12 スキャンです。Firefox / WebKit / Mobile Safari / Mobile Safari (Small screen) は `test.skip` で明示的にスキップします。
+タグページは `sampleTag`（`ガジェット`）を `encodeURIComponent()` でエンコードした URL を開きます。
 
-各ページを 1 test とし、その中で `page.emulateMedia()` を light、dark の順に設定して、テーマごとにページを再読込します。`Mobile Chrome` ではページ読込後にモバイルメニューを開き、展開後のナビゲーションとテーマトグルも検査対象に含めます。
+デスクトップは `chromium`、モバイルは `Mobile Chrome` を対象に、それぞれ light / dark テーマを検査します。`Mobile Chrome` では各テーマでメニューを閉じた状態と `Header.openMobileMenu()` で開いた状態の両方をスキャンします。1 ページあたり chromium で 2 スキャン、Mobile Chrome で 4 スキャン、合計 6 スキャンで、6 ページ全体では 36 スキャンです。Firefox / WebKit / Mobile Safari / Mobile Safari (Small screen) は `test.skip` で明示的にスキップします。
+
+各ページを 1 test とし、その中で `page.emulateMedia()` を light、dark の順に設定して、テーマごとにページへ遷移し直します。`Mobile Chrome` ではテーマごとに、メニューを閉じた状態をスキャンした後、`Header.openMobileMenu()` でメニューを開いた状態もスキャンします。展開後のナビゲーションとテーマトグルも検査対象に含まれます。
 
 `AxeBuilder` には `tags`、`exclude`、無効化ルールを設定せず、best-practice を含む axe-core の既定ルールをすべて実行します。テスト（したがって CI）を失敗させるのは impact が `serious` または `critical` の違反だけです。`minor` / `moderate` は結果に記録しますが、テスト失敗にはしません。
 
-各スキャンの完全な結果は `axe-results-light.json` / `axe-results-dark.json` として Playwright レポートに添付します。JSON には `violations`、`incomplete`、`passes`、`inapplicable` を含みます。一方、標準出力と GitHub Actions の annotation に出す失敗情報は、theme、rule ID、impact、target だけに絞ります。
+各スキャンの完全な結果は、テーマとメニュー状態を含む `axe-results-<theme>-<menuState>.json`（例: `axe-results-light-closed.json`、`axe-results-dark-open.json`）として Playwright レポートに添付します。`chromium` はメニューを開かないため 1 ページあたり 2 ファイル（light / dark の `closed`）、`Mobile Chrome` は 4 ファイル（light / dark × `closed` / `open`）です。JSON には `violations`、`incomplete`、`passes`、`inapplicable` を含みます。一方、標準出力と GitHub Actions の annotation に出す失敗情報は、theme、rule ID、impact、target だけに絞ります。
 
 axe-core による自動検査だけではアクセシビリティ適合を保証できません。キーボード操作、スクリーンリーダーでの読み上げ、認知的な分かりやすさ、および `incomplete` の項目は手動で確認する必要があります。
 
@@ -280,7 +292,7 @@ sudo apt-get install fonts-noto-cjk
 
 Markdown 処理系の移行などで「画面での表示が変わらない」ことを確認するため、サイトの全ページをフルページで撮影します。
 
-- 対象: ホーム、About、全記事（`src/content/posts/*.md`、`template/` を除く）、全タグページ、404。記事とタグは `tests/e2e/utils/site-pages.ts` がソース（ファイル名と frontmatter の `tags`）から列挙します。列挙結果がビルド後の sitemap と一致することも検証するため、ページの追加漏れや列挙ロジックの誤りはテスト失敗になります。
+- 対象: ホーム、About、全記事（`src/content/posts/*.md`、`template/` を除く）、タグ一覧、全タグページ、404。記事とタグは `tests/e2e/utils/site-pages.ts` がソース（ファイル名と frontmatter の `tags`）から列挙します。列挙結果がビルド後の sitemap と一致することも検証するため、ページの追加漏れや列挙ロジックの誤りはテスト失敗になります。
 - プロジェクト: `chromium`（ライト / ダーク）と `Mobile Chrome`（ライト）のみ。ダークは Shiki の `light-dark()` 配色や Callout のダーク用スタイルを確認するために撮影します。専用 config は 2 workers、retry なしで実行し、通常の `test:e2e` とは分離します。
 - スナップショット名: ルート・プロジェクト・OS から決めます。例: `posts/nespresso-mold-light-chromium-linux.png`、`home-light-Mobile-Chrome-linux.png`。ベースラインが欠けていても通常実行では生成せず失敗させます。
 
@@ -421,7 +433,7 @@ playwright/.cache/
 blob-report/
 ```
 
-なお、スモーク、ナビゲーション、タグ、テーマ、404、目次 (TOC)、ビジュアルリグレッション（コンポーネント単位）の各テストは、デスクトップ（Chromium / Firefox / WebKit）とモバイル（Mobile Chrome / Mobile Safari / Mobile Safari (Small screen)）の全 6 プロジェクトで実行します。axe-core アクセシビリティ検査と RSS フィードテストは `chromium` / `Mobile Chrome` の 2 プロジェクトで実行します。 ページ全体のビジュアルリグレッションは `chromium`（ライト / ダーク）と `Mobile Chrome`（ライト）で実行します。
+なお、テストの実行プロジェクトは spec ごとに異なります。スモーク、記事本文のレスポンシブレイアウト、canonical-links、日時表示、下書き、メタデータの h1・favicon・viewport、ナビゲーション、post-controls、raw Markdown、reduced-motion、レスポンシブ画像、タグ、テーマ、目次 (TOC)、404、ビジュアルリグレッション（コンポーネント単位）は、デスクトップ（Chromium / Firefox / WebKit）とモバイル（Mobile Chrome / Mobile Safari / Mobile Safari (Small screen)）の全 6 プロジェクトで実行します。axe-core アクセシビリティ検査と RSS フィードテストは `chromium` / `Mobile Chrome` の 2 プロジェクトで実行します。ページのメタデータ（JSON-LD・OGP・canonical）とサイトマップはデスクトップ `chromium` のみ、link-card-geometry はデスクトップ 3 プロジェクトのみで実行します。ページ全体のビジュアルリグレッションは `chromium`（ライト / ダーク）と `Mobile Chrome`（ライト）で実行します。
 
 ## 下書きの回帰テスト
 
