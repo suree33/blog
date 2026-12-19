@@ -14,7 +14,7 @@ export const codeTitleTransformer: NonNullable<
     const wrapper: typeof pre = {
       type: 'element',
       tagName: 'div',
-      properties: { className: ['remark-code-container'] },
+      properties: { className: ['code-block'] },
       children: [pre],
     };
 
@@ -22,7 +22,7 @@ export const codeTitleTransformer: NonNullable<
       wrapper.children.unshift({
         type: 'element',
         tagName: 'div',
-        properties: { className: ['remark-code-title'] },
+        properties: { className: ['code-block-title'] },
         children: [{ type: 'text', value: title }],
       });
     }

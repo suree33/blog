@@ -77,13 +77,13 @@ import { Icon } from 'astro-icon/components';
   }
 
   /* タイトル付きのコードは、タイトルと pre が隣接していたときの見た目を保つ */
-  .post-content .remark-code-title + .post-code-area > pre {
+  .post-content .code-block-title + .post-code-area > pre {
     @apply mt-0 rounded-tl-none;
   }
 
   .post-content .post-code-copy {
     @apply absolute end-2 top-2 z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-md border;
-    /* コードの背景（remark-code.css の gray-100 / Shiki のダーク背景）を 60% で重ね、
+    /* コードの背景（code-block.css の gray-100 / Shiki のダーク背景）を 60% で重ね、
        下のコードが透けて読めるようにする。 */
     @apply bg-gray-100/60;
     @apply border-neutral-300 text-neutral-600 shadow-sm;
