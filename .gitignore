@@ -1,5 +1,5 @@
-# Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode,macos,windows,vercel,astro
-# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode,macos,windows,vercel,astro
+# Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode,macos,windows,astro
+# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode,macos,windows,astro
 
 ### Astro ###
 # Gitignore template for Astro projects
@@ -38,9 +38,6 @@ Temporary Items
 ### macOS Patch ###
 # iCloud generated files
 *.icloud
-
-### Vercel ###
-.vercel
 
 ### VisualStudioCode ###
 .vscode/*
@@ -87,7 +84,7 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
-# End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,macos,windows,vercel,astro
+# End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,macos,windows,astro
 
 # build output
 dist/
@@ -96,6 +93,9 @@ dist/
 
 # dependencies
 node_modules/
+
+# agent worktrees
+.agents/worktrees/
 
 # logs
 npm-debug.log*
@@ -112,7 +112,6 @@ pnpm-debug.log*
 .DS_Store
 
 .wrangler/
-public/remark-link-card-plus/
 
 # Playwright
 test-results/

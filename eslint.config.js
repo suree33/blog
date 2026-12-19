@@ -13,6 +13,7 @@ export default defineConfig(
   {
     ignores: [
       'src/content/posts/.obsidian/**',
+      '.agents/worktrees/**',
       '.worktrees/**',
       '.wt/**',
       'worker-configuration.d.ts',
@@ -31,7 +32,6 @@ export default defineConfig(
     languageOptions: {
       globals: {
         ...globals.browser,
-        dataLayer: false,
       },
     },
     rules: {

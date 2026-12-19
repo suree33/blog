@@ -7,7 +7,7 @@ const origin = 'https://sur33.com';
 const dist = resolve('dist');
 const htmlFiles = readdirSync(dist, { recursive: true })
   .map(String)
-  .filter((file) => file.endsWith('.html') && !file.startsWith('~partytown/'));
+  .filter((file) => file.endsWith('.html'));
 const pagePaths = new Set(
   htmlFiles
     .filter((file) => file.endsWith('/index.html') || file === 'index.html')
