@@ -22,6 +22,12 @@
     {
       "matchPackageNames": ["githubnext/projections"],
       "groupName": "Projections"
+    },
+    {
+      "description": "Wait for typescript-eslint and @astrojs/check to support TypeScript 7 before upgrading.",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
