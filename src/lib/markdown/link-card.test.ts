@@ -24,8 +24,8 @@ const nativeFetch = globalThis.fetch;
 vi.mock('open-graph-scraper', async (importOriginal) => {
   const original = await importOriginal<{ default: typeof openGraph }>();
   return {
-    default: vi.fn(async (options: Parameters<typeof original.default>[0]) => {
-      if (!options.url) return original.default(options);
+    default: vi.fn(async (options?: Parameters<typeof original.default>[0]) => {
+      if (!options?.url) return original.default(options);
       const response = await globalThis.fetch(options.url);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return original.default({ html: await response.text() });
