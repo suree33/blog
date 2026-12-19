@@ -35,7 +35,9 @@ describe('全 Markdown 記事のレンダリング', () => {
       });
       const $ = load(html);
 
-      expect($('title').text()).toBe(`${post.frontmatter.title} — Daiki Sato`);
+      expect($('title').text().trim()).toBe(
+        `${post.frontmatter.title} — Daiki Sato`,
+      );
       expect($('header').length).toBeGreaterThan(0);
       expect($('footer').length).toBeGreaterThan(0);
       expect($('article')).toHaveLength(1);
