@@ -63,7 +63,3 @@ pnpm run hooks:uninstall
 ```
 
 緊急時は `git commit --no-verify` で1回だけ回避できますが、品質チェックを省略するため常用しません。
-
-## GitHub Copilot CLI hooks との違い
-
-この機能は Git 自身が `git commit` 時に実行する hook です。`.github/hooks/*.json` で設定する GitHub Copilot CLI の lifecycle hook とは独立しており、Copilot CLI を使わないコミットでも実行されます。
