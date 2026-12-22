@@ -13,7 +13,7 @@ permissions: {}
 
 jobs:
   pull-request:
-    uses: githubnext/projections/.github/workflows/pull-request.yml@49be220bab785d5b307a2821fca45f578fd2c402 # v0.8.0
+    uses: githubnext/projections/.github/workflows/pull-request.yml@b826870ee5f6543bb0ba02a5178a302c4e9cffb5 # v0.9.0
     permissions:
       actions: read
       contents: write
