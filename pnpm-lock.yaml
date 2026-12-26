@@ -228,8 +228,8 @@ importers:
         specifier: 22.4.0
         version: 22.4.0(supports-color@10.2.2)
       open-graph-scraper:
-        specifier: 6.14.1
-        version: 6.14.1
+        specifier: 6.14.2
+        version: 6.14.2
       parse5:
         specifier: 8.1.1
         version: 8.1.1
@@ -2111,8 +2111,8 @@ packages:
   character-entities-legacy@3.0.0:
     resolution: {integrity: sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ==}
 
-  chardet@2.2.0:
-    resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
+  chardet@2.2.2:
+    resolution: {integrity: sha512-ILYW2ZVr90VO4vzm8H1/0lz3fR/gx3qzqa2lWLox/cCjbEppuNlhxay1E28O/QgB+yRmk+0UbagDRj8s3AkDLQ==}
 
   cheerio-select@2.1.0:
     resolution: {integrity: sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==}
@@ -3283,8 +3283,8 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  open-graph-scraper@6.14.1:
-    resolution: {integrity: sha512-sWQmrnCvN9OyVP5ttcFf/DJ2nyGilZLBZwZUm1RAecUGKzYpK/ozvDsm0DbX0HiNahZHZ74KE4U8mNafpbFfKQ==}
+  open-graph-scraper@6.14.2:
+    resolution: {integrity: sha512-IaQ8DJ33ti3Nn1Vc4kbspvIh4mww2LgsS40PL+3icBCgoXYZrKRYSH0rMbCWy4GeMvjbz6RvtrrnFeTDR5EngA==}
     engines: {node: '>=22.19.0'}
 
   optionator@0.9.4:
@@ -5859,7 +5859,7 @@ snapshots:
 
   character-entities-legacy@3.0.0: {}
 
-  chardet@2.2.0: {}
+  chardet@2.2.2: {}
 
   cheerio-select@2.1.0:
     dependencies:
@@ -7010,9 +7010,9 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  open-graph-scraper@6.14.1:
+  open-graph-scraper@6.14.2:
     dependencies:
-      chardet: 2.2.0
+      chardet: 2.2.2
       cheerio: 1.2.0
       iconv-lite: 0.7.3
       undici: 8.14.1
