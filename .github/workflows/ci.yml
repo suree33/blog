@@ -61,10 +61,10 @@ jobs:
 
       - name: Project structure
         if: ${{ !cancelled() }}
-        uses: githubnext/projections@16d6ad55d9c635f31b3f46758817021cb9efa92b # v0.11.0
+        uses: githubnext/projections@a5a4b2e521c846dc565c538f1d0a781e648fbda4 # v0.12.0
         with:
           # renovate: datasource=github-releases depName=githubnext/projections
-          version: v0.11.0
+          version: v0.12.0
 
   build:
     name: Build
