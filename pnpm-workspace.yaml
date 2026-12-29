@@ -6,6 +6,8 @@ allowBuilds:
 autoInstallPeers: true
 enablePrePostScripts: true
 nodeLinker: isolated
+overrides:
+  'parse5@<8.1.1': 8.1.1
 publicHoistPattern:
   - '*eslint*'
 shamefullyHoist: false
