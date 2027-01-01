@@ -42,7 +42,7 @@
     "@iconify-json/lucide": "1.2.170",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.4",
+    "astro": "7.5.5",
     "astro-icon": "1.2.0",
     "clsx": "2.1.1",
     "file-type": "22.4.0",
